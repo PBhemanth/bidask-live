@@ -1,0 +1,346 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BidAsk Live | Bitcoin midpoint forecasts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f1f5ff;background:radial-gradient(ellipse at 0 20%,#10445280,transparent 52%),radial-gradient(ellipse at 97% 45%,#47398575,transparent 55%),#080f1d;background-attachment:fixed;font:14px/1.5 "Segoe UI",system-ui,sans-serif;--mint:#b89cff;--purple:#84dfcb;--dim:#a8bbd1;--edge:1px solid #d4eaff22;font-variant-numeric:tabular-nums}
+main,header{max-width:1260px;margin:auto;padding:0 4%}header,.row,nav,.cluster,.brand{display:flex;align-items:center;gap:12px}.row,header{justify-content:space-between;flex-wrap:wrap}header{padding-block:19px;border-bottom:var(--edge);position:relative;z-index:4}.brand{font-size:22px;font-weight:700;letter-spacing:-1px}.brand svg{width:36px}button,input,select{font:inherit;color:inherit;background:#ffffff08;border:var(--edge);padding:9px 15px;border-radius:12px;cursor:pointer;transition:.25s}button{position:relative;isolation:isolate;overflow:hidden;white-space:nowrap;font-weight:550}button:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#8dd8ff44,transparent 78%);opacity:0;z-index:-1;transition:.34s;transform:scale(.4)}button:hover:before{opacity:1;transform:scale(1.6)}button:active{scale:.95}button:focus-visible,input:focus-visible{outline:2px solid var(--mint)}button:disabled{opacity:.4}
+nav{position:relative;gap:0;border-radius:30px;background:#050b164d;padding:4px;border:var(--edge)}nav button{background:none;border:0;color:var(--dim);padding:7px 16px;border-radius:24px;font-size:13px}nav i{position:absolute;left:0;top:4px;bottom:4px;background:#abcdef20;border:var(--edge);border-radius:30px;transition:.38s cubic-bezier(.2,.85,.25,1.2)}[aria-pressed=true]{color:white}
+#search{width:42px;height:42px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' stroke='%23dcedff' fill='none' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E") 11px center no-repeat;padding:0 0 0 40px}#search:focus,#search:not(:placeholder-shown){width:154px;cursor:text}#search:not(:focus):placeholder-shown::placeholder{color:transparent}
+.primary{background:var(--mint);color:#062723;border:none;padding:11px 20px;transition:transform .15s,background .3s}.pop{position:absolute;right:0;top:115%;background:#17243a;padding:9px;border:var(--edge);border-radius:18px;box-shadow:0 18px 55px #0008;animation:open .26s both}.pop button{display:block;width:100%;text-align:left;border:none;background:none} @keyframes open{from{opacity:0;transform:scale(.6)}}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,3vw,37px);letter-spacing:-1.4px;font-weight:600}h2{font-size:18px;letter-spacing:-.45px;font-weight:600}p,small,td,footer{color:var(--dim)}small{font-size:13px}.intro{margin:30px 0 23px}.tag{font-size:12px;color:var(--mint);background:#58ffce0c;border:1px solid #72ebcd36;border-radius:30px;padding:6px 13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.glass{border:var(--edge);border-radius:22px;background:linear-gradient(120deg,#c2e5ff10,#a4b7ff06),#101c30a6;backdrop-filter:blur(22px);box-shadow:inset 0 1px #ffffff08,0 12px 32px #0001;padding:22px;min-width:0}.card{transition:transform .26s;position:relative}.number{font-size:31px;letter-spacing:-1px;font-weight:600;margin:4px 0}.card svg{position:absolute;width:32%;right:6%;top:30%}.card small{font-size:12px}.chart{margin:18px 0}.sub{margin:16px 0 6px;font-size:13px;color:var(--dim)}.dot{display:inline-block;width:9px;height:9px;background:var(--mint);border-radius:50%;margin-right:6px}.switch{border:none;padding:0;background:none;color:var(--dim);display:flex;gap:8px;align-items:center}.switch i{width:34px;height:19px;background:#46546a;border-radius:25px;padding:3px}.switch i:after{content:"";display:block;background:white;width:13px;height:13px;border-radius:15px;transition:.3s}.switch[aria-checked=true] i{background:#795cd0}.switch[aria-checked=true] i:after{transform:translateX(15px)}.switch:active i:after{width:17px;height:11px}
+#plot{position:relative}canvas{width:100%;height:290px;display:block;cursor:crosshair;touch-action:pan-y}#tip{position:absolute;pointer-events:none;background:#091426ef;padding:12px;border-radius:13px;border:var(--edge);top:8px;white-space:pre-line;font-size:13px}.loading canvas{opacity:0}.loading{background:linear-gradient(105deg,#ffffff04 30%,#ffffff18,#ffffff04 70%) 0/240% 100%;animation:shine .65s infinite;border-radius:14px}@keyframes shine{to{background-position:100% 0}}
+.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;margin-top:12px}td,th{padding:11px 7px;border-bottom:var(--edge)}th{font-size:12px;font-weight:500;color:#b9cbe2}td:first-child,th:first-child{text-align:left}td:first-child{color:white}.best{color:var(--mint)}footer{padding:24px 0;font-size:12px}dialog{width:min(400px,92%);color:white;background:#162239;border:var(--edge);border-radius:24px;padding:24px}dialog::backdrop{background:#0008;backdrop-filter:blur(9px)}#track{margin-top:20px;position:relative;text-align:center;background:#070e1e99;padding:15px 0 15px 34px;border-radius:40px;touch-action:none;user-select:none}#knob{position:absolute;top:4px;left:4px;border-radius:50%;width:43px;height:43px;padding:0;font-size:22px;transition:none}#go{margin-top:14px;width:100%}#go:after{content:"";position:absolute;left:0;bottom:0;width:var(--progress,0);height:4px;background:#06483c;transition:width .2s}
+@media(max-width:860px){header nav{order:3;width:100%;justify-content:center}.duo{grid-template-columns:1fr}.glass{padding:15px}.grid{gap:8px}.card svg{display:none}.number{font-size:24px}.card small{display:block}.cluster{gap:7px}}
+@media(max-width:610px){.grid{grid-template-columns:1fr}.card{display:grid;grid-template-columns:1fr auto;align-items:center}.card small{grid-column:1}.number{grid-column:2;grid-row:1/3}.card svg{display:none}nav button{padding:7px 11px}.intro{margin:16px 0}.brand{font-size:19px;gap:6px}.primary{padding:10px 13px}header:has(#search:focus) .brand,header:has(#search:not(:placeholder-shown)) .brand{display:none}canvas{height:245px}td{font-size:12px}.chart nav{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;transform:none!important}nav i{display:none}nav [aria-pressed=true]{background:#ffffff20}}
+.lab{margin-bottom:16px}.controls{flex-wrap:wrap;align-items:flex-end}.lab label{display:grid;gap:5px;font-size:12px;color:var(--dim)}select{color:white;padding:11px;font-size:14px}option{background:#102137}.lab summary,a,#estimate{cursor:pointer;color:var(--mint)}#estimate{cursor:auto;margin:0}.lab details,#msg{font-size:13px;margin-top:10px;overflow-wrap:anywhere}.lab details{color:var(--dim)}#plot canvas{height:245px}#msg{color:#d7e7fd}#sample{margin:6px} @media(max-width:600px){.controls label:first-child{width:100%}.lab select{max-width:100%}} body{--mint:#bba6ff;--purple:#86ecd1;--dim:#aaa8bf;--edge:1px solid #dad4ff1c;background:radial-gradient(ellipse at 20% 10%,#211b38,transparent 50%),#09090f;color:#f5f3ff;font-size:13px}main,header{max-width:1560px;padding-inline:3%}header{padding-block:14px}.brand svg{filter:hue-rotate(100deg)}.glass{border-radius:16px;background:linear-gradient(130deg,#1d1c29db,#12121be6);padding:17px;box-shadow:inset 0 1px #ffffff06,0 9px 24px #0002}h1{font-size:22px;letter-spacing:-.6px}h2{font-size:15px}.intro{margin:16px 0}.tag,.primary{background:#c4b4ff;color:#1e163b;border:none}.tag{background:#b39aff16;color:#d2c5ff}.lab{display:none}.lab.open{display:block}.deck{display:grid;grid-template-columns:40% minmax(0,1fr);gap:12px}.chart{margin:0}.grid{gap:10px}.card{padding:13px}.card .number{font:500 23px/1.4 Consolas,monospace}.card svg{width:27%}.card small{font-size:11px}.chart .sub{margin:9px 0 0}#plot canvas{height:185px}.core{grid-row:span 2;position:relative;background:radial-gradient(circle at 50% 50%,#43337388,transparent 62%),linear-gradient(145deg,#25223b,#12121f);display:flex;flex-direction:column;overflow:hidden}.core canvas{height:100%;position:absolute;inset:0;cursor:default}.orbwrap{flex:1;min-height:255px;position:relative}.corner{position:absolute;font:15px Consolas,monospace;pointer-events:none}.corner small,.eyebrow{display:block;color:#aaa6c0;font:10px/1.8 system-ui;text-transform:uppercase;letter-spacing:1.5px}#mid{font:24px Consolas,monospace}#scrub{padding:0;width:100%;accent-color:#c7acff}#play{padding:5px 11px}.lower{display:grid;grid-template-columns:40% 1fr 20%;gap:12px;margin:12px 0}.lower canvas{height:152px;cursor:default}.ring{width:115px;aspect-ratio:1;margin:12px auto;display:grid;place-items:center;border-radius:50%}.ring b{background:#181721;border-radius:50%;width:90%;height:90%;display:grid;place-items:center;font:22px Consolas,monospace}.lower p{text-align:center;font-size:12px}.duo{gap:12px}#wire{margin-bottom:12px}#wire p{margin:10px 0}.livegrid{font:18px Consolas,monospace;color:#8eebcb;white-space:pre-wrap}nav button{padding:6px 12px}.pop{z-index:50;background:#252234}#configure{padding:9px 12px}button,select,#search{border-radius:10px}#tip{background:#151322ef}#caption{font-size:11px}.lower .glass{padding:14px}#sig{font-size:12px}.card svg{top:36%}
+@media(max-width:1020px){.deck{grid-template-columns:36% minmax(0,1fr)}.card svg{display:none}.lower{grid-template-columns:1fr 1fr}.lower section:last-child{grid-column:span 2;display:flex;align-items:center;justify-content:space-around}.lower .ring{width:74px;margin:0}.corner{font-size:12px}}
+@media(max-width:800px){.deck,.lower{display:flex;flex-direction:column}.core{min-height:390px}.intro{gap:7px}header{gap:8px}header nav{order:4}#search:focus,#search:not(:placeholder-shown){width:120px}.brand svg{width:26px}.brand{font-size:16px}#exportBtn,#configure{padding:9px 8px}.card .number{font-size:19px}.glass{padding:13px}.lower section:last-child{flex-wrap:wrap}#plot canvas{height:210px}.corner{font-size:13px}.core canvas{height:100%}}[hidden]{display:none!important}#tape{height:82px;cursor:default}#wire strong{font-size:24px}#progress{width:100%;height:5px;accent-color:#ad92ff}#connection{margin:7px 0}.livegrid{font-size:16px}#nextPrice{color:#93efd9}.intro .cluster{flex-wrap:wrap}</style>
+<header><div class=brand><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#b89cff"/><path d="M6 20h6l4-12 5 20 4-12 2 4h4" stroke="#102537" stroke-width="2.7" fill="none" stroke-linejoin="round"/></svg>BidAsk</div><nav id=tabs aria-label="Pages"></nav><div class=cluster><input type=search id=search placeholder="Find second" aria-label="Search forecasts by second"><div style="position:relative"><button class=primary id=exportBtn aria-expanded=false>Export ↓</button><div hidden id=menu class=pop><button>Forecasts · CSV</button><button>Model metrics · JSON</button></div></div></div></header>
+<main><div class="intro row"><div><h1 id=title></h1><p id=desc></p></div><div class=cluster><span class=tag id=statusTag></span><button id=live>Live feed</button><button id=configure>Settings</button></div></div>
+<section class=glass hidden id=wire><div class=row><div><span class=eyebrow>Kraken · BTC/USD midpoint</span><strong id=spot>—</strong></div><div><span class=eyebrow>Next midpoint forecast</span><strong id=nextPrice>—</strong></div><div class=cluster><button id=capture disabled>Save session CSV</button><button id=freeze>Pause analysis</button><button id=connect>Disconnect</button></div></div><p id=ticker class=livegrid></p><canvas id=tape aria-label="Latest 120 midpoint prices in USD"></canvas><progress max=250 id=progress></progress><div id=connection></div><small>Quotes update on each price change. Analysis refits every 25 changes on up to 500 quotes. Times are seconds since connection. Pause analysis to replay a fixed window.</small></section><section class="glass lab">
+<div class=row><div class="cluster controls">
+<label>Data source<select id=source><option value=btc>BTC/USD · Kraken live</option><option value=fx>USD/JPY · 05 May 2003</option><option value=demo>Simulation · Seed 42</option><option value=csv disabled>Uploaded CSV</option></select></label>
+<label>Train / test<select id=split><option value=.7>70 / 30</option><option selected value=.8>80 / 20</option><option value=.9>90 / 10</option></select></label>
+<label>Forecast model<select id=choice><option>No change</option><option>AR</option><option selected>AR + spread</option></select></label>
+<button id=upload>↑ Import CSV</button><input type=file id=file hidden accept=".csv,text/csv"><button id=run class=primary>Run forecast →</button></div>
+<div><small>Next midpoint · <span id=unit></span></small><div class=number id=estimate></div><small id=change></small></div></div>
+<p id=msg role=status></p><details><summary>Data source and CSV format</summary>
+Historical USD/JPY from <a href="https://huggingface.co/datasets/huggingXG/forex_USDJPY/viewer/default/train" target=_blank rel=noopener>huggingXG on Hugging Face</a>, first 800 rows. Seconds since midnight UTC. One tick represents 0.001 JPY. The forecast is for the next quote, with no fixed time interval. No live connection.
+<br>CSV header <code>second,bid,ask</code> followed by 250–20,000 numeric rows in ascending time order. Fractional seconds are allowed. Enter prices in ticks. Files are processed locally. <button id=sample>Save sample CSV</button></details></section><div id=overview><div class=deck><section class="glass core"><div class=row><div><span class=eyebrow>Quote replay</span><span id=stamp></span></div><div style="text-align:right"><span class=eyebrow>Actual midpoint</span><span id=mid></span></div></div><div class=orbwrap><canvas id=orb aria-label="Particle field driven by replay progress and forecast error"></canvas><div class=corner style="top:8px"><small>Predicted</small><span id=pred></span></div><div class=corner style="top:8px;right:0;text-align:right"><small>Prior spread</small><span id=gap></span></div><div class=corner style="bottom:8px"><small>Error · <span class=units>ticks</span></small><span id=err></span></div><div class=corner style="bottom:8px;right:0;text-align:right"><small>Sigma</small><span id=sigma></span></div></div><div class=row><button id=play>▶ Replay</button><small id=step></small><button id=mark>Save point</button></div><input type=range id=scrub min=0 aria-label="Test event"><small id=note>Drag to inspect a held-out quote.</small></section><section class="glass chart"><div class=row><h2 id=chartTitle></h2><nav id=series aria-label="Chart type"></nav></div>
+<div class="row sub"><div class=cluster><span><i class=dot></i><span id=legend></span></span><button id=toggle class=switch role=switch aria-checked=true><i></i>Forecast</button></div><nav id=ranges aria-label="Latest forecasts"></nav></div>
+<div id=plot class=loading><canvas tabindex=0 aria-label="Forecast plot. Use arrow keys to inspect events."></canvas><div hidden id=tip></div></div><small id=caption></small></section>
+<div class=grid id=cards></div></div><div class=lower><section class=glass><div class=row><h2>Spread landscape</h2><small>Prior spread · <span class=units>ticks</span></small></div><canvas id=blocks aria-label="Spread by time, left to right"></canvas></section><section class=glass><div class=row><h2>Absolute error</h2><small>By test event · <span class=units>ticks</span></small></div><canvas id=area aria-label="Absolute forecast error"></canvas></section><section class=glass><h2>Training share</h2><div class=ring id=ring><b id=pct></b></div><p id=partition></p></section></div><div class=duo id=results></div></div><div id=details hidden></div><section class=glass id=records hidden><div class=row><h2 id=count></h2><div class=cluster><button id=prev>← Back</button><button id=next>Next →</button></div></div><div id=rows class=scroll></div></section><footer id=foot></footer></main>
+<dialog id=modal><div class=row><h2 id=fileName></h2><button id=closeBtn aria-label=Cancel>×</button></div><p id=scope></p><div id=track>Slide to download →<button id=knob class=primary aria-label="Drag to confirm">→</button></div><button id=go class=primary>Download file</button></dialog>
+<script>
+// Intraday mid-price prediction | BidAsk
+// Run with Node.js. All calculations use only built-in functions.
+function study(input, seed=42,ratio=.8){
+ let rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ const sum=a=>a.reduce((s,x)=>s+x,0), mean=a=>sum(a)/a.length;
+ const sq=x=>x*x, rms=a=>Math.sqrt(mean(a.map(sq)));
+ function simulate(){
+   let p=10000,v=1,d=0,w=2,rows=[];
+   for(let i=0;i<6000;i++){
+     let z=Math.sqrt(-2*Math.log(rand()))*Math.cos(2*Math.PI*rand());
+     let e=Math.sqrt(v)*z;
+     d=Math.round(-.19*d+.32*(w-3)+e);
+     p+=d;
+     v=.08+.15*e*e+.8*v;
+     if(rand()<.38) w=(rand()<.7?2:4)+(v>2?2:0);
+     rows.push([i,p-w/2,p+w/2]);
+   }
+   return rows;
+ }
+ let rows=input||simulate();
+ if(rows.length<250||rows.some(([t,b,a],i)=>![t,b,a].every(Number.isFinite)||b<=0||a<b||(i&&t<=rows[i-1][0]))) throw Error('Need at least 250 ordered valid quotes');
+ let mid=rows.map(([,b,a])=>(b+a)/2), spread=rows.map(([,b,a])=>a-b);
+ let y=mid.slice(1).map((m,i)=>m-mid[i]), n=Math.floor(ratio*y.length);
+ let train=y.slice(0,n),test=y.slice(n);
+ function acf(a){
+   let b=a.map(x=>x-meanCached), c=sum(b.map(sq));
+   if(!c)throw Error('Constant series');
+   return Array.from({length:11},(_,k)=>sum(b.slice(k).map((x,i)=>x*b[i]))/c);
+ }
+ let meanCached=mean(train),ac=acf(train),pac=[1],phi=[];
+ for(let k=1;k<=10;k++){
+   let r=(ac[k]-sum(phi.map((x,i)=>x*ac[k-i-1])))/(1-sum(phi.map((x,i)=>x*ac[i+1])));
+   pac.push(r);phi=phi.map((x,i)=>x-r*phi[k-i-2]).concat(r);
+ }
+ // Monte Carlo permutation test under exchangeable increments.
+ let Q=(a,m)=>{let s=0,b=0; for(let i=0;i<a.length;i++){let x=a[i]-m;if(i)s+=x*(a[i-1]-m);b+=x*x}return Math.abs(s/b)};
+ let hits=0,sh=train.slice();
+ for(let j=0;j<999;j++){
+   for(let i=n-1;i>0;i--){let k=Math.floor(rand()*(i+1));[sh[i],sh[k]]=[sh[k],sh[i]]}
+   if(Q(sh,meanCached)>=Math.abs(ac[1])-1e-12)hits++;
+ }
+ // Forecast change i using only information through quote i.
+ function fit(p,useSpread){
+   let X=i=>[1,...y.slice(i-p,i).reverse(),...(useSpread?[spread[i]]:[])];
+   let size=X(5).length,A=Array.from({length:size},()=>Array(size+1).fill(0));
+   for(let i=5;i<n;i++){
+     let x=X(i);x.forEach((u,j)=>x.concat(y[i]).forEach((v,k)=>A[j][k]+=u*v));
+   }
+   for(let j=0;j<size;j++){
+     let h=A[j][j];if(Math.abs(h)<1e-9)return null;
+     A[j]=A[j].map(v=>v/h);
+     A.forEach((r,k)=>{if(k!==j)A[k]=r.map((v,l)=>v-r[j]*A[j][l])});
+   }
+   let coef=A.map(r=>r[size]),pred=i=>sum(X(i).map((v,j)=>v*coef[j]));
+   let err=y.slice(5).map((v,i)=>v-pred(i+5)),tr=err.slice(0,n-5);
+   return {p,coef,err,bic:tr.length*Math.log(mean(tr.map(sq)))+size*Math.log(tr.length)};
+ }
+ let ar=[1,2,3,4,5].map(p=>fit(p,false)).filter(Boolean).sort((a,b)=>a.bic-b.bic);
+ if(!ar.length)throw Error("Cannot fit autoregression on these data");
+ let best=ar[0],model=fit(best.p,true)||best;
+ function score(a){return [mean(a.map(Math.abs)),rms(a)]}
+ let scores=[test,best.err.slice(n-5),model.err.slice(n-5)].map(score);
+ let e2=model.err.map(sq),N=n-5,V=mean(e2.slice(0,N));
+ if(!(V>1e-18))throw Error("Too little variation in training residuals");
+ function variance(a,b){
+   let h=V,loss=0,out=0,path=[];
+   e2.forEach((x,i)=>{
+     let l=Math.log(h)+x/h;
+     if(i<N)loss+=l;else{out+=l;path.push(h)}
+     h=V*(1-a-b)+a*x+b*h;
+   });
+   return {a,b,omega:V*(1-a-b),loss:loss/N,out:out/test.length,path};
+ }
+ let flat=variance(0,0),arch=flat,garch=flat;
+ for(let i=0;i<=19;i++)for(let j=0;j+i<20;j++){
+   let f=variance(i/20,j/20);
+   if(!j&&f.loss<arch.loss)arch=f;
+   if(f.loss<garch.loss)garch=f;
+ }
+ let vol=[flat,arch,garch];
+ let forecasts=test.map((v,i)=>[rows[n+i+1][0],mid[n+i],spread[n+i],mid[n+i+1],mid[n+i+1]-model.err[N+i],Math.sqrt(garch.path[i])]);
+ let next=m=>mid.at(-1)+sum([1,...y.slice(-m.p).reverse(),spread.at(-1)].slice(0,m.coef.length).map((x,i)=>x*m.coef[i]));
+ let options=[mid.at(-1),next(best),next(model)],arPred=test.map((v,i)=>mid[n+i+1]-best.err[N+i]);
+ return {arCoef:best.coef,options,arPred,rows,n,ac,pac,pvalue:(hits+1)/1000,bics:ar.map(m=>[m.p,m.bic]),coef:model.coef,scores,vol,forecasts};
+}
+const historical=[[1.718,118372,118392],[21.842,118375,118395],[29.073,118383,118393],[29.734,118379,118399],[31.092,118386,118396],[33.556,118382,118402],[40.952,118381,118406],[41.263,118384,118404],[54.048,118387,118397],[57.247,118386,118396],[66.019,118379,118399],[75.192,118374,118399],[76.673,118377,118387],[79.717,118373,118383],[97.17,118359,118389],[101.983,118365,118375],[103.337,118357,118377],[114.45,118352,118378],[134.285,118357,118371],[135.529,118353,118373],[146.587,118357,118367],[146.654,118359,118369],[166.544,118360,118370],[171.73,118357,118377],[175.478,118358,118378],[187.666,118360,118380],[189.337,118366,118376],[196.967,118362,118382],[200.685,118363,118383],[230.41,118367,118377],[231.121,118356,118386],[249.752,118359,118379],[250.087,118358,118378],[256.307,118354,118379],[257.715,118355,118375],[271.054,118356,118376],[271.907,118365,118370],[277.102,118359,118379],[293.514,118361,118381],[301.915,118362,118382],[311.007,118358,118388],[331.798,118370,118380],[339.073,118363,118388],[351.759,118372,118382],[353.695,118374,118384],[353.911,118367,118387],[361.144,118371,118381],[373.603,118370,118380],[377.896,118368,118378],[385.247,118362,118382],[385.712,118359,118379],[393.287,118360,118370],[397.795,118357,118367],[425.953,118356,118366],[434.864,118354,118364],[437.235,118353,118363],[450.715,118345,118370],[453.787,118354,118364],[458.389,118350,118370],[477.873,118352,118372],[483.42,118353,118373],[489.266,118355,118375],[491.549,118363,118373],[495.305,118360,118385],[515.676,118374,118378],[521.247,118365,118390],[527.906,118366,118391],[529.961,118374,118384],[542.342,118365,118395],[564.637,118371,118391],[568.62,118377,118387],[583.544,118371,118396],[603.299,118380,118390],[609.674,118381,118391],[624.79,118381,118391],[627.531,118380,118395],[652.362,118378,118398],[682.806,118379,118399],[683.185,118383,118398],[692.014,118382,118402],[701.255,118387,118401],[709.599,118383,118403],[713.332,118381,118401],[729.164,118375,118405],[741.474,118381,118396],[766.282,118377,118397],[766.874,118374,118394],[768.259,118368,118393],[783.592,118364,118389],[796.371,118360,118385],[816.208,118362,118378],[816.444,118363,118373],[818.611,118362,118372],[818.847,118355,118375],[835.724,118354,118378],[844.255,118362,118372],[859.459,118363,118373],[865.858,118366,118376],[876.885,118364,118384],[877.267,118369,118389],[887.341,118373,118393],[889.306,118378,118398],[891.198,118394,118399],[898.659,118398,118418],[908.24,118415,118425],[909.269,118429,118439],[911.297,118448,118458],[914.579,118465,118480],[918.089,118491,118501],[924.231,118518,118528],[928.469,118542,118558],[943.253,118570,118580],[943.799,118574,118590],[950.118,118553,118573],[956.027,118527,118547],[960.537,118496,118526],[960.658,118482,118492],[963.131,118461,118471],[973.475,118437,118457],[978.995,118421,118441],[995.539,118407,118427],[999.245,118400,118415],[1011.039,118393,118403],[1022.185,118381,118401],[1024.585,118376,118396],[1024.803,118372,118392],[1029.314,118369,118389],[1033.82,118368,118382],[1036.86,118359,118384],[1044.462,118362,118378],[1045.691,118363,118373],[1065.401,118363,118373],[1090.397,118357,118377],[1100.714,118360,118370],[1107.71,118356,118371],[1117.941,118355,118375],[1118.957,118362,118372],[1120.195,118357,118377],[1127.2,118361,118376],[1132.255,118360,118380],[1173.22,118367,118377],[1175.319,118366,118381],[1193.908,118371,118381],[1195.599,118375,118385],[1200.142,118374,118394],[1216.125,118384,118394],[1221.318,118383,118403],[1226.801,118387,118407],[1239.059,118395,118405],[1264.189,118399,118409],[1265.661,118398,118418],[1274.918,118407,118417],[1329.468,118412,118418],[1348.604,118409,118424],[1351.403,118405,118430],[1357.194,118414,118424],[1370.695,118410,118430],[1371.347,118412,118437],[1394.058,118423,118433],[1395.981,118425,118435],[1406.994,118426,118436],[1408.027,118429,118434],[1415.157,118425,118435],[1417.538,118419,118439],[1424.904,118421,118431],[1425.385,118414,118429],[1425.677,118407,118427],[1430.605,118400,118420],[1434.135,118395,118409],[1446.058,118390,118400],[1448.25,118377,118397],[1455.513,118375,118385],[1459.348,118370,118380],[1463.19,118367,118377],[1467.876,118355,118380],[1473.031,118362,118372],[1475.8,118355,118375],[1483.71,118362,118372],[1495.763,118363,118373],[1497.165,118355,118385],[1504.189,118362,118382],[1523.279,118371,118381],[1524.201,118376,118381],[1530.133,118375,118385],[1536.805,118377,118387],[1547.557,118378,118388],[1555.682,118371,118395],[1563.614,118372,118392],[1577.41,118375,118385],[1584.393,118373,118383],[1600.624,118374,118379],[1603.675,118367,118377],[1609.228,118363,118373],[1616.022,118351,118376],[1624.525,118347,118372],[1659.388,118343,118368],[1659.679,118347,118357],[1665.653,118345,118355],[1669.15,118339,118359],[1670.257,118344,118354],[1674.649,118339,118355],[1688.535,118338,118354],[1694.491,118337,118357],[1697.889,118339,118359],[1704.277,118344,118354],[1705.817,118345,118355],[1713.002,118347,118357],[1714.621,118342,118362],[1716.846,118346,118356],[1726.143,118345,118355],[1730.212,118344,118354],[1758.434,118342,118352],[1779.439,118336,118356],[1781.129,118342,118352],[1796.288,118339,118359],[1797.918,118345,118355],[1801.315,118343,118363],[1802.998,118344,118364],[1804.183,118348,118363],[1806.189,118347,118367],[1810.791,118356,118366],[1817.539,118354,118374],[1820.374,118360,118370],[1825.642,118361,118371],[1829.45,118352,118382],[1856.361,118363,118373],[1866.813,118364,118374],[1874.998,118358,118378],[1881.382,118358,118378],[1883.418,118364,118369],[1884.215,118360,118370],[1886.824,118359,118369],[1902.936,118357,118367],[1932.035,118349,118373],[1945.365,118355,118365],[1976.883,118352,118366],[1996.565,118343,118373],[2004.008,118347,118367],[2004.903,118350,118364],[2028.688,118346,118366],[2033.971,118347,118363],[2048.93,118349,118359],[2070.466,118347,118357],[2070.537,118342,118352],[2071.832,118333,118353],[2073.02,118324,118344],[2088.452,118319,118329],[2089.64,118304,118318],[2103.517,118286,118306],[2104.398,118268,118288],[2122.013,118250,118265],[2129.729,118229,118239],[2140.354,118197,118217],[2145.76,118173,118183],[2147.184,118149,118159],[2155.99,118141,118161],[2170.419,118162,118187],[2176.899,118195,118215],[2177.259,118226,118246],[2193.215,118260,118270],[2205.19,118287,118297],[2206.223,118305,118325],[2216.808,118329,118339],[2224.28,118345,118355],[2237.158,118357,118367],[2255.806,118367,118377],[2273.039,118371,118386],[2274.1,118378,118388],[2303.134,118374,118398],[2316.476,118382,118392],[2318.525,118376,118396],[2326.341,118374,118394],[2337.371,118374,118390],[2345.898,118368,118388],[2352.464,118360,118385],[2354.076,118358,118378],[2356.473,118357,118367],[2358.47,118353,118363],[2373.861,118350,118360],[2384.621,118338,118363],[2410.2,118335,118360],[2413.963,118339,118354],[2420.481,118341,118351],[2424.129,118342,118352],[2440.263,118338,118358],[2443.808,118340,118360],[2444.169,118341,118361],[2452.191,118345,118365],[2478.301,118348,118368],[2491.397,118352,118372],[2512.515,118359,118369],[2513.447,118359,118369],[2519.071,118360,118370],[2521.057,118357,118377],[2547.414,118363,118373],[2551.999,118357,118382],[2554.14,118363,118373],[2554.873,118363,118373],[2557.928,118359,118379],[2570.975,118369,118374],[2576.443,118368,118378],[2582.509,118370,118380],[2582.712,118370,118390],[2583.187,118379,118389],[2598.233,118383,118393],[2600.35,118389,118399],[2605.959,118394,118409],[2610.171,118399,118419],[2617.168,118405,118425],[2619.031,118413,118433],[2619.309,118419,118439],[2636.628,118423,118443],[2651.809,118432,118442],[2672.471,118436,118446],[2678.28,118440,118450],[2679.82,118440,118450],[2680.081,118431,118461],[2684.014,118437,118457],[2689.034,118436,118452],[2706.83,118435,118451],[2728.467,118429,118449],[2736.116,118425,118445],[2762.535,118423,118437],[2773.58,118419,118429],[2784.503,118411,118421],[2789.257,118404,118414],[2812.453,118396,118406],[2826.309,118381,118407],[2831.181,118376,118396],[2833.627,118366,118391],[2834.501,118363,118378],[2855.91,118358,118368],[2863.43,118351,118361],[2863.607,118338,118358],[2888.168,118336,118346],[2897.25,118328,118343],[2911.315,118318,118343],[2921.962,118322,118332],[2955.18,118317,118332],[2965.279,118310,118335],[2965.925,118318,118328],[2966.588,118312,118337],[2983.681,118321,118331],[3032.854,118321,118341],[3050.637,118330,118340],[3056.209,118335,118345],[3056.978,118335,118360],[3061.008,118345,118365],[3068.962,118358,118368],[3081.145,118355,118380],[3088.815,118367,118377],[3112.51,118365,118385],[3117.384,118367,118387],[3118.573,118367,118387],[3131.403,118372,118382],[3134.916,118373,118378],[3142.769,118364,118384],[3167.98,118362,118382],[3174.569,118356,118381],[3175.821,118359,118375],[3183.064,118355,118375],[3190.755,118354,118374],[3198.516,118355,118375],[3205.953,118361,118371],[3213.066,118358,118378],[3213.409,118362,118382],[3215.633,118366,118386],[3218.072,118371,118391],[3227.879,118375,118395],[3264.152,118382,118402],[3265.607,118390,118410],[3273.005,118396,118412],[3281.201,118398,118418],[3287.599,118407,118417],[3302.559,118411,118421],[3304.947,118405,118435],[3312.223,118417,118427],[3323.39,118411,118436],[3331.86,118415,118435],[3343.166,118415,118435],[3344.055,118414,118434],[3364.859,118418,118428],[3366.596,118415,118425],[3376.283,118408,118423],[3378.595,118400,118420],[3427.894,118401,118411],[3450.987,118387,118412],[3458.095,118382,118402],[3458.309,118374,118394],[3464.845,118364,118389],[3473.205,118364,118374],[3486.924,118356,118366],[3488.725,118343,118363],[3493.048,118331,118356],[3511.047,118327,118337],[3527.345,118312,118332],[3529.587,118307,118317],[3536.624,118290,118310],[3537.023,118276,118296],[3549.644,118269,118279],[3593.43,118257,118277],[3604.385,118819,118844],[3608.228,118808,118828],[3612.953,118793,118813],[3623.445,118780,118800],[3637.714,118768,118788],[3642.25,118756,118776],[3659.242,118745,118765],[3669.509,118739,118753],[3680.429,118733,118743],[3686.865,118726,118736],[3687.568,118708,118738],[3701.029,118707,118727],[3709.015,118702,118722],[3709.197,118698,118718],[3718.384,118699,118709],[3721.573,118692,118708],[3731.144,118686,118706],[3733.234,118682,118702],[3752.186,118678,118698],[3758.378,118674,118698],[3775.311,118675,118695],[3776.735,118674,118694],[3780.618,118674,118694],[3795.58,118680,118690],[3819.51,118683,118693],[3834.095,118674,118704],[3838.015,118681,118701],[3841.818,118681,118711],[3846.653,118692,118707],[3848.064,118698,118703],[3850.274,118699,118704],[3853.646,118693,118713],[3855.057,118693,118713],[3861.203,118692,118712],[3865.67,118689,118713],[3874.321,118690,118710],[3892.975,118694,118704],[3908.952,118690,118700],[3914.046,118681,118701],[3919.179,118683,118693],[3924.683,118679,118689],[3939.614,118675,118685],[3943.59,118661,118691],[3963.947,118669,118679],[3981.09,118669,118679],[3989.702,118667,118677],[3995.274,118661,118681],[4005.312,118668,118678],[4011.927,118665,118685],[4012.419,118671,118681],[4026.967,118669,118689],[4029.587,118676,118691],[4037.003,118677,118697],[4038.245,118681,118701],[4040.939,118682,118707],[4043.722,118686,118706],[4044.909,118693,118703],[4064.074,118688,118713],[4073.98,118692,118712],[4076.614,118699,118709],[4078.239,118700,118710],[4091.714,118700,118714],[4103.473,118703,118713],[4108.135,118700,118720],[4109,118701,118721],[4117.077,118701,118726],[4119.511,118713,118723],[4124.808,118717,118727],[4127.186,118715,118735],[4131.275,118723,118733],[4135.398,118725,118735],[4153.479,118726,118736],[4154.551,118728,118738],[4167.302,118727,118741],[4168.269,118725,118740],[4169.204,118718,118744],[4192.514,118717,118742],[4196.773,118722,118732],[4219.648,118721,118731],[4219.994,118717,118727],[4223.756,118708,118728],[4242.535,118705,118725],[4243.373,118711,118717],[4267.524,118708,118718],[4279.038,118704,118714],[4281.772,118699,118709],[4283.072,118695,118705],[4290.473,118691,118701],[4302.787,118687,118697],[4310.843,118683,118688],[4319.883,118666,118690],[4341.249,118661,118681],[4347.989,118653,118673],[4381.244,118650,118660],[4387.808,118645,118655],[4398.722,118641,118651],[4399.42,118637,118647],[4404.517,118632,118652],[4407.525,118628,118653],[4418.546,118633,118653],[4423.744,118636,118656],[4426.867,118639,118663],[4431.647,118651,118666],[4437.259,118661,118671],[4470.024,118668,118688],[4475.939,118681,118701],[4482.725,118700,118710],[4484.25,118715,118730],[4499.851,118726,118756],[4512.491,118756,118766],[4514.07,118779,118789],[4519.542,118799,118819],[4529.141,118825,118845],[4532.058,118859,118869],[4536.02,118882,118892],[4542.877,118886,118902],[4551.443,118872,118882],[4566.797,118841,118866],[4573.56,118823,118833],[4583.193,118796,118811],[4588.714,118777,118787],[4591.577,118751,118771],[4596.504,118738,118748],[4642.491,118716,118736],[4650.69,118710,118720],[4651.826,118700,118710],[4652.3,118685,118710],[4655.43,118690,118695],[4655.982,118684,118694],[4656.726,118683,118693],[4662.074,118680,118695],[4677.725,118685,118695],[4684.032,118686,118696],[4684.655,118686,118701],[4689.25,118686,118706],[4695.656,118693,118703],[4708.154,118687,118712],[4723.777,118691,118711],[4730.06,118693,118713],[4733.788,118691,118715],[4768.037,118687,118717],[4779.005,118698,118708],[4815.192,118700,118710],[4820.688,118694,118719],[4824.593,118696,118721],[4828.319,118699,118724],[4830.697,118705,118729],[4833.045,118709,118734],[4839.349,118721,118731],[4841.724,118725,118735],[4858.072,118728,118748],[4873.388,118740,118750],[4881.101,118745,118760],[4907.518,118755,118765],[4909.633,118759,118769],[4909.945,118758,118778],[4915.074,118764,118778],[4931.62,118770,118780],[4935.159,118771,118781],[4941.671,118767,118787],[4942.879,118766,118786],[4949.122,118770,118780],[4958.309,118767,118777],[4987.45,118758,118778],[4987.532,118750,118775],[4993.148,118752,118762],[4998.02,118737,118762],[5000.491,118729,118755],[5017.688,118727,118742],[5017.87,118717,118737],[5044.389,118714,118724],[5045.97,118712,118717],[5054.43,118705,118715],[5056.683,118698,118713],[5057.791,118699,118709],[5063.946,118693,118713],[5083.854,118691,118711],[5092.711,118697,118707],[5093.082,118694,118714],[5097.141,118700,118710],[5102.699,118702,118712],[5110.184,118698,118718],[5119.61,118705,118715],[5123.668,118707,118717],[5130.972,118700,118726],[5138.753,118705,118725],[5153.726,118696,118736],[5168.828,118711,118721],[5173.024,118712,118722],[5176.727,118708,118723],[5183.179,118705,118725],[5183.728,118703,118723],[5200.1,118699,118725],[5204.712,118705,118715],[5217.972,118699,118719],[5226.716,118702,118712],[5229.46,118701,118711],[5231.911,118695,118715],[5252.308,118701,118711],[5260.555,118702,118712],[5265.649,118704,118714],[5275.26,118700,118720],[5279.255,118703,118713],[5283.945,118701,118711],[5289.675,118700,118710],[5299.305,118698,118708],[5299.852,118695,118709],[5312.194,118688,118713],[5317.274,118691,118701],[5327.129,118686,118696],[5331.788,118683,118693],[5353.563,118682,118692],[5354.818,118677,118697],[5373.561,118681,118691],[5401.339,118670,118700],[5409.128,118679,118689],[5418.312,118679,118689],[5427.679,118680,118690],[5433.517,118681,118691],[5434.677,118673,118693],[5435.328,118674,118689],[5441.552,118675,118685],[5462.766,118672,118682],[5473.261,118663,118683],[5489.204,118664,118674],[5489.913,118657,118672],[5497.774,118646,118670],[5514.604,118646,118656],[5518.732,118637,118657],[5522.792,118634,118654],[5523.334,118637,118647],[5536.237,118632,118652],[5538.607,118639,118649],[5551.494,118641,118651],[5562.918,118646,118656],[5568.967,118647,118667],[5575.49,118660,118670],[5579.748,118663,118683],[5586.362,118676,118686],[5588.127,118683,118698],[5588.833,118687,118707],[5589.711,118687,118722],[5591.061,118706,118716],[5598.963,118705,118725],[5612.925,118714,118724],[5620.924,118710,118730],[5640.664,118716,118726],[5645.253,118717,118727],[5656.409,118713,118728],[5671.034,118713,118723],[5672.693,118707,118727],[5678.767,118705,118725],[5691.88,118707,118717],[5696.237,118706,118716],[5697.082,118699,118719],[5702.764,118693,118723],[5726.799,118702,118712],[5727.887,118696,118716],[5741.067,118699,118709],[5753.381,118698,118708],[5780.729,118691,118711],[5780.96,118695,118705],[5788.671,118688,118713],[5795.203,118691,118711],[5796.935,118693,118713],[5801.509,118698,118708],[5828.902,118694,118714],[5834.232,118701,118711],[5837.257,118697,118717],[5838.456,118704,118714],[5841.648,118700,118720],[5883.812,118707,118717],[5886.375,118708,118718],[5896.288,118701,118726],[5902.85,118710,118720],[5913.227,118713,118718],[5925.261,118707,118722],[5926.566,118703,118723],[5964.08,118703,118719],[5964.47,118697,118722],[5969.506,118703,118713],[5974.292,118698,118713],[5975.736,118697,118711],[5981.873,118698,118708],[5994.987,118696,118706],[6000.79,118696,118706],[6002.608,118690,118710],[6003.746,118683,118713],[6020.068,118695,118699],[6037.398,118692,118702],[6041.75,118685,118711],[6048.712,118695,118705],[6058.476,118696,118706],[6067.857,118693,118713],[6078.206,118693,118718],[6130.998,118698,118718],[6143.608,118698,118728],[6156.755,118702,118726],[6158.211,118708,118723],[6159.296,118707,118727],[6167.824,118700,118735],[6179.014,118706,118726],[6182.105,118705,118725],[6187.85,118705,118720],[6190.07,118698,118723],[6205.927,118693,118719],[6206.652,118692,118712],[6212.045,118688,118708],[6216.784,118683,118703],[6234.754,118676,118700],[6250.169,118674,118688],[6258.274,118667,118677],[6261.614,118656,118666],[6279.182,118632,118662],[6282.566,118622,118642],[6285.217,118605,118620],[6291.833,118587,118592],[6294.091,118558,118568],[6311.606,118532,118542],[6312.964,118498,118528],[6316.303,118500,118510],[6325.728,118508,118528],[6328.859,118526,118552],[6335.767,118558,118563],[6358.101,118577,118587],[6361.02,118591,118611],[6361.536,118608,118628],[6377.429,118627,118642],[6397.773,118642,118652],[6401.561,118646,118666],[6402.638,118657,118671],[6406.942,118660,118680],[6410.362,118664,118684],[6431.736,118672,118682],[6439.059,118668,118688],[6446.308,118675,118685],[6457.627,118667,118692],[6464.047,118673,118683],[6467.394,118664,118694],[6494.634,118667,118693],[6495.307,118672,118692],[6495.476,118671,118696],[6502.79,118673,118697],[6508.562,118681,118691],[6539.863,118684,118698],[6548.419,118691,118701],[6548.492,118691,118706],[6551.915,118695,118705],[6554.719,118689,118714],[6556.363,118693,118713],[6563.57,118694,118714],[6580.962,118693,118717],[6612.406,118701,118711],[6615.292,118699,118714],[6616.077,118703,118713],[6626.866,118702,118716],[6632.898,118698,118723],[6653.736,118703,118717],[6661.682,118699,118719],[6662.867,118693,118723],[6687.086,118699,118714],[6688.259,118697,118712],[6690.38,118694,118714],[6702.09,118698,118708],[6709.054,118696,118706],[6710.581,118689,118714],[6718.027,118698,118708],[6727.646,118696,118706],[6732.843,118687,118712],[6736.714,118693,118703],[6740.259,118692,118702],[6744.461,118690,118700],[6747.453,118689,118699],[6758.852,118687,118697],[6780.204,118681,118701],[6797.058,118679,118699],[6797.251,118680,118700],[6798.145,118686,118696],[6809.793,118682,118702],[6825.954,118683,118703],[6830.859,118690,118700],[6836.126,118683,118709],[6844.979,118682,118707],[6858.053,118688,118698],[6865.427,118686,118696],[6881.266,118679,118699],[6884.116,118681,118695],[6888.69,118676,118696],[6898.416,118682,118687],[6905.383,118673,118687],[6909.32,118671,118686],[6915.022,118672,118682],[6921.599,118665,118685],[6929.128,118667,118681],[6935.681,118663,118683],[6939.772,118659,118684],[6955.985,118660,118680],[6967.696,118659,118679],[6976.292,118665,118670]],el=id=>document.getElementById(id);
+let imported=null,active='fx',dispose=()=>{},uploadName='';
+function run(){
+ if(liveMode())return;
+ const which=id=>[...el(id).querySelectorAll('button')].findIndex(b=>b.ariaPressed==='true');
+ let state=bitcoin()&&liveFit?[which('tabs'),which('series'),which('ranges'),el('toggle').ariaChecked,el('search').value]:null;
+ const src=el('source').value,ratio=Number(el('split').value),sel=el('choice').selectedIndex;
+ try{
+ let r=study(src==='btc'?quotes:src==='fx'?historical:src==='demo'?null:imported,42,ratio);
+ const {rows,forecasts,vol,arPred,...summary}=r;
+ if(!Number.isFinite(r.options[sel])||!r.scores.flat().every(Number.isFinite))throw Error('Invalid fit. Check price units.');
+ summary.variance=vol.map(({path,...v})=>v);
+ summary.source=src;summary.selectedModel=sel;summary.trainingFraction=ratio;
+ let order=r.bics[0][0],hasSpread=r.coef.length===order+2;
+ let labels=['No change','AR('+order+')','AR('+order+')'+(hasSpread?' + spread':' · no spread')];
+ labels.forEach((l,i)=>el('choice').options[i].text=l);
+ const predictions=forecasts.map((v,i)=>{let w=v.slice();w[4]=[v[1],arPred[i],v[4]][sel];return w});
+ dispose();el('search').value='';active=src;
+ for(let id of ['tabs','foot','exportBtn','search'])el(id).hidden=false;
+ if(bitcoin()){
+ fitted=count;liveFit=[[0],r.arCoef,r.coef][sel].slice();liveFit.lags=sel?order:0;
+ summary.instrument='BTC/USD';summary.currency='USD';summary.receivedAt=new Date().toISOString();summary.quoteCount=count;
+ el('nextPrice').textContent=paused?'Paused':usd(r.options[sel]);
+ }
+ const fx=src==='fx',val=r.options[sel],diff=val-r.options[0];
+ el('estimate').textContent=fx?(val/1000).toFixed(6):val.toFixed(4);
+ el('unit').textContent=bitcoin()?'USD':fx?'JPY per USD':'ticks';
+ el('change').textContent=(diff>0?'+':'')+diff.toFixed(4)+(bitcoin()?' USD':' ticks')+' vs last mid';
+ el('msg').textContent=(fx?'USD/JPY · 5 May 2003 UTC · 1 tick = 0.001 JPY':src==='demo'?'Simulated data':src==='btc'?'Kraken BTC/USD':uploadName)+' · '+rows.length+' quotes · '+predictions.length+' test events · '+labels[sel]+(hasSpread?'':' · Spread omitted because it is redundant.');
+ dispose=render({forecasts:predictions,summary,total:rows.length,sim:src==='demo'},sel,labels[sel],src);
+ if(state){['series','ranges','tabs'].forEach((id,i)=>el(id).querySelectorAll('button')[[state[1],state[2],state[0]][i]]?.click());if(state[3]==='false')el('toggle').click();if(state[4]){el('search').value=state[4];el('search').dispatchEvent(new Event('input'))}}
+ }catch(e){el('msg').textContent='Previous results retained. '+e.message;el('source').value=active}
+}
+el('upload').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;
+ try{
+ if(f.size>2500000)throw Error('File too large.');
+ let lines=(await f.text()).trim().split(/\r?\n/);
+ if(lines.shift().toLowerCase().replace(/\s/g,'')!=='second,bid,ask'||lines.length<250||lines.length>20000)throw Error('Use second,bid,ask and 250–20,000 rows.');
+ let rows=lines.map((l,i)=>{let a=l.split(',');if(a.length!==3||a.some(v=>!v.trim()||!Number.isFinite(+v)))throw Error('Invalid CSV line '+(i+2));return a.map(Number)});
+ if(rows.some(([t,b,a],i)=>b<=0||b>a||i&&t<=rows[i-1][0]))throw Error('Check increasing times, positive bids and ask ≥ bid.');
+ imported=rows;uploadName=f.name;el('source').options[3].disabled=false;el('source').value='csv';run()
+ }catch(error){el('msg').textContent=error.message+' Previous results retained.'}
+ e.target.value=''
+};
+el('sample').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['second,bid,ask\n'+historical.map(v=>v.join(',')).join('\n')],{type:'text/csv'}));a.download='USDJPY-20030505.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+el('run').onclick=()=>{el('run').textContent='Fitting…';setTimeout(()=>{run();el('run').textContent='Run forecast →'},100)};
+for(let id of ['source','choice','split'])el(id).onchange=run;
+function render(data,sel,label,src){
+document.querySelectorAll('.units').forEach(x=>x.textContent=src==='btc'?'USD':'ticks');let observers=[];
+function observe(fn){let o=new ResizeObserver(fn);observers.push(o);return o}
+const units=src==='btc'?'USD':'ticks';const {forecasts:F,summary:S}=data,$=id=>document.getElementById(id),fmt=x=>x.toFixed(4),motion=matchMedia('(prefers-reduced-motion: reduce)'),mint='#b89cff',violet='#84dfcb';
+let mode=0,limit=50,page=0,focusIndex=-1,filtered=F,kind=0;
+const ar='AR('+S.bics[0][0]+')',model=S.coef.length===S.bics[0][0]+2?ar+' + spread':ar;
+$('statusTag').textContent=src==='btc'?'● BTC/USD · Live':data.sim?'●  Simulation · Seed 42':src==='fx'?'USD/JPY · 05 May 2003':'●  Imported quotes';
+$('foot').textContent=data.total.toLocaleString('en-US')+' quotes   /   '+S.n+' training changes   /   '+F.length+' test forecasts   ·   Prices in '+units;
+function nav(id,names,fn){
+ let el=$(id);el.innerHTML='<i></i>'+names.map(n=>'<button>'+n+'</button>').join('');
+ let buttons=[...el.querySelectorAll('button')],pill=el.firstChild;
+ function move(b){pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+b.offsetLeft+'px)'}
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));move(b);fn(i)});
+ observe(()=>move(buttons.find(b=>b.ariaPressed==='true')||buttons[0])).observe(el);
+ buttons[0].click();return buttons
+}
+function table(head,rows,best=-1){return '<div class=scroll><table><thead><tr>'+head.split('|').map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,j)=>'<td class="'+(j===best&&v===Math.min(...rows.map(a=>a[j]))?'best':'')+'">'+(typeof v==='number'?fmt(v):v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function box(title,body){return '<section class=glass><h2>'+title+'</h2>'+body+'</section>'}
+let gain=100*(1-S.scores[sel][1]/S.scores[0][1]);
+function spark(a,c){let lo=Math.min(...a),d=Math.max(...a)-lo||1;return '<svg viewBox="0 0 120 54"><polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+a.map((v,i)=>i*120/(a.length-1)+','+(50-46*(v-lo)/d)).join(' ')+'"/></svg>'}
+$('cards').innerHTML=[['Forecast RMSE',fmt(S.scores[sel][1]),Math.abs(gain).toFixed(2)+'% '+(gain>=0?'lower':'higher')+' than no change',v=>Math.abs(v[3]-v[4]),mint],['Mean absolute error',fmt(S.scores[sel][0]),label+' · '+units,v=>Math.abs(v[3]-v[4]),violet],['Latest volatility',fmt(F.at(-1)[5]),'GARCH · '+model,v=>v[5],'#ffc684']].map(([label,val,note,fn,c],i)=>'<article class="glass card"><p>'+label+'</p><div class=number>'+val+'</div><small style="color:'+c+'">'+note+'</small>'+spark(Array.from({length:24},(_,k)=>{let a=F.slice(Math.floor(k*F.length/24),Math.floor((k+1)*F.length/24));let m=a.reduce((s,v)=>s+(i===0?fn(v)**2:i===1?fn(v):v[5]),0)/a.length;return i===0?Math.sqrt(m):m}),c)+'</article>').join('');
+$('results').innerHTML=box('Forecast errors',table('Model|MAE|RMSE',S.scores.map((v,i)=>[['No change',ar,model][i],...v]),2))+box('Variance · '+model,table('Model|α|β|Loss',S.variance.map((v,i)=>[['Constant','ARCH','GARCH'][i],v.a,v.b,v.out]),3));
+$('details').innerHTML='<div class=duo>'+box('Training correlations','<p>White noise bounds ±'+fmt(1.96/Math.sqrt(S.n))+' · Permutation p = '+S.pvalue+'</p>'+table('Lag|ACF|PACF',S.ac.slice(1).map((v,i)=>[String(i+1),v,S.pac[i+1]])))+box('Lag selection',table('Order|BIC',S.bics.map(([p,b])=>['AR('+p+')',b]),1)+'<br><h2>Fitted coefficients</h2><p>Intercept, lags and optional spread</p>'+S.coef.map(fmt).join(' · '))+'</div>';
+const cv=document.querySelector('#plot canvas'),ctx=cv.getContext('2d');
+let left=75,right=0;
+function draw(){
+ if(!cv.clientWidth)return;
+ let w=cv.clientWidth,h=cv.clientHeight,k=devicePixelRatio;
+ cv.width=w*k;cv.height=h*k;ctx.scale(k,k);right=w-15;
+ let a=F.slice(-limit),j=[3,2,5][mode],show=!mode&&$('toggle').ariaChecked==='true',vals=a.flatMap(v=>show?[v[j],v[4]]:[v[j]]),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo||1)*.1;lo-=pad;hi+=pad;
+ let X=i=>left+i*(right-left)/(a.length-1),Y=v=>15+(hi-v)/(hi-lo)*(h-52);
+ ctx.font='12px Segoe UI, sans-serif';ctx.fillStyle='#a8bbd1';ctx.strokeStyle='#aabfee25';
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,y=Y(v);ctx.fillText(v.toFixed(mode?2:1),0,y+4);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke()}
+ let ticks=w<480?2:w<700?4:6;for(let i=0;i<=ticks;i++){let n=Math.round(i*(a.length-1)/ticks);ctx.textAlign=i===ticks?'right':'center';ctx.fillText(Number(a[n][0].toFixed(2)),X(n),h-9)}
+ function line(col,color){ctx.beginPath();a.forEach((v,i)=>ctx.lineTo(X(i),Y(v[col])));ctx.strokeStyle=color;ctx.lineWidth=limit>300?1.25:2;ctx.lineJoin='round';ctx.stroke();if(col===j){ctx.lineTo(right,h-36);ctx.lineTo(left,h-36);let g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,color+'50');g.addColorStop(1,color+'00');ctx.fillStyle=g;ctx.fill()}}
+ line(j,mint);if(show)line(4,violet);
+ let t=$('tip'),v=a[focusIndex];t.hidden=!v;
+ if(v){let x=X(focusIndex);ctx.strokeStyle='#ffffff75';ctx.beginPath();ctx.moveTo(x,8);ctx.lineTo(x,h-36);ctx.stroke();ctx.beginPath();ctx.arc(x,Y(v[j]),4,0,7);ctx.fillStyle=mint;ctx.fill();t.innerText='Second '+v[0]+'\n'+$('legend').textContent+'  '+v[j].toFixed(3)+(show?'\nForecast  '+v[4].toFixed(3):'');t.style.left=Math.max(0,Math.min(w-t.offsetWidth,x>w/2?x-t.offsetWidth-10:x+10))+'px'}
+ $('caption').textContent='Latest '+a.length+' events · '+(mode===1?'Spread at the preceding quote':'Target time in seconds')+' · '+(mode===2?'Conditional standard deviation':'Values in '+units)
+}
+cv.onpointermove=e=>{focusIndex=Math.max(0,Math.min(Math.min(limit,F.length)-1,Math.round((e.offsetX-left)/(right-left)*(Math.min(limit,F.length)-1))));draw()};
+cv.onblur=cv.onpointerleave=()=>{focusIndex=-1;draw()};
+cv.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();focusIndex=Math.max(0,Math.min(Math.min(limit,F.length)-1,focusIndex+(e.key==='ArrowRight'?1:-1)));draw()}};
+$('toggle').onclick=()=>{$('toggle').ariaChecked=String($('toggle').ariaChecked!=='true');draw()};
+nav('series',['Mid-price','Spread','Volatility'],i=>{mode=i;focusIndex=-1;$('chartTitle').textContent=['Actual vs '+label,'Bid–ask spread','GARCH volatility · '+model][i];$('legend').textContent=['Actual','Spread','Sigma'][i];$('toggle').style.display=i?'none':'flex';draw()});
+nav('ranges',['50','100','All'],i=>{limit=[50,100,F.length][i];focusIndex=-1;draw()});
+observe(draw).observe(cv);
+function list(){let a=filtered.slice(page*12,page*12+12);$('count').textContent=filtered.length?'Showing '+(page*12+1)+'–'+(page*12+a.length)+' of '+filtered.length:'No matching seconds';$('prev').disabled=!page;$('next').disabled=(page+1)*12>=filtered.length;$('rows').innerHTML=table('Second|Prior mid|Spread|Actual|Forecast|Sigma',a.map(v=>[String(v[0]),...v.slice(1)]))}
+$('prev').onclick=()=>{page--;list()};$('next').onclick=()=>{page++;list()};
+const tabs=nav('tabs',['Overview','Diagnostics','Forecasts'],i=>{
+ ['overview','details','records'].forEach((id,j)=>$(id).hidden=i!==j);
+ $('title').textContent=['Mid-price monitor','Model diagnostics','Forecast history'][i];
+ $('desc').textContent=[label+' · '+F.length+' test events · '+(src==='btc'?'Prices in USD':src==='fx'?'1 tick = 0.001 JPY':'Prices in '+units),'Dependence and autoregressive order selection','Search by target second · All prices in '+units][i];
+ if(i===2)list();else{$('search').value='';filtered=F;page=0}draw()
+});
+$('search').oninput=e=>{filtered=F.filter(v=>String(v[0]).includes(e.target.value.trim()));page=0;tabs[2].click()};
+const btn=$('exportBtn'),menu=$('menu'),modal=$('modal'),knob=$('knob'),go=$('go');
+function hide(){menu.hidden=true;btn.ariaExpanded='false'}
+btn.onclick=e=>{if(!menu.hidden)return hide();menu.hidden=false;btn.ariaExpanded='true';let r=menu.getBoundingClientRect();menu.style.transformOrigin=(e.detail?Math.max(0,Math.min(menu.offsetWidth,e.clientX-menu.offsetLeft-btn.parentNode.getBoundingClientRect().left)):menu.offsetWidth)+'px 0'}
+document.onclick=e=>{if(!btn.contains(e.target))hide()};document.onkeydown=e=>{if(e.key==='Escape')hide()};
+let file,content,busy=false;
+[...menu.children].forEach((b,i)=>b.onclick=()=>{kind=i;file=i?'metrics.json':'predictions.csv';$('fileName').textContent=file;$('scope').textContent=i?'Model coefficients, diagnostics and scores.':F.length+' forecasts · Full test set';go.textContent='Download file';go.style.setProperty('--progress','0%');modal.showModal()});
+$('closeBtn').onclick=()=>modal.close();
+function download(){
+ if(busy)return;busy=true;go.textContent='Preparing…';go.style.setProperty('--progress','38%');
+ content=kind?JSON.stringify(S,null,2):'second,previous_mid,previous_spread,actual_mid,forecast_mid,sigma\n'+F.map(v=>v.join(',')).join('\n');
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([content],{type:kind?'application/json':'text/csv'}));link.download=file;link.click();
+ setTimeout(()=>{go.style.setProperty('--progress','100%');go.textContent='Download started';URL.revokeObjectURL(link.href)},240);
+ setTimeout(()=>{modal.close();busy=false;knob.style.left='4px'},1000)
+}
+go.onclick=download;modal.oncancel=e=>{if(busy)e.preventDefault()};$('closeBtn').onclick=()=>{if(!busy)modal.close()};
+let start,dx=0,max;
+knob.onpointerdown=e=>{start=e.clientX;dx=0;max=$('track').clientWidth-51;knob.setPointerCapture(e.pointerId)};
+knob.onpointermove=e=>{if(knob.hasPointerCapture(e.pointerId)){dx=Math.min(max,Math.max(0,e.clientX-start));knob.style.left=4+dx+'px'}};
+knob.onpointerup=()=>{if(dx>=.9*max)download();else knob.style.left='4px'};knob.onpointercancel=()=>knob.style.left='4px';knob.onclick=e=>{if(!e.detail)download()};
+document.onpointermove=e=>{let b=e.target.closest('button');if(!b||motion.matches)return;let r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px');if(b===btn&&e.pointerType==='mouse')b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.14+'px,'+(e.clientY-r.top-r.height/2)*.18+'px)'};
+btn.onpointerleave=()=>btn.style.transform='';
+document.querySelectorAll('.card').forEach(b=>{b.onpointermove=e=>{if(!motion.matches&&e.pointerType==='mouse')b.style.transform='perspective(650px) rotateY('+Math.min(5,Math.max(-5,e.movementX*.5))+'deg) rotateX('+Math.min(4,Math.max(-4,-e.movementY*.5))+'deg)'};b.onpointerleave=()=>b.style.transform=''});
+setTimeout(()=>{$('plot').classList.remove('loading');draw()},motion.matches?0:420);
+let frame,runTimer,shock=-1e5,last=-1000;
+let slider=$('scrub');slider.max=F.length-1;slider.value=F.length-1;
+let price=x=>src==='btc'?usd(x):src==='fx'?(x/1000).toFixed(6):x.toFixed(3);
+function readout(){
+ let i=+slider.value,v=F[i];$('mid').textContent=price(v[3]);$('pred').textContent=price(v[4]);$('stamp').textContent=src==='fx'?new Date(v[0]*1000).toISOString().slice(11,23)+' UTC':'Second '+v[0];$('gap').textContent=+v[2].toFixed(4);$('err').textContent=(v[3]-v[4]).toFixed(3);$('sigma').textContent=v[5].toFixed(3);$('step').textContent=(i+1)+' / '+F.length;
+ last=-1000
+}
+function stop(){clearInterval(runTimer);runTimer=null;$('play').textContent='▶ Replay'}
+slider.oninput=()=>{stop();readout()};readout();
+$('play').onclick=()=>{if(runTimer)return stop();if(slider.value===slider.max)slider.value=0;readout();$('play').textContent='Ⅱ Pause';runTimer=setInterval(()=>{slider.stepUp();readout();if(slider.value===slider.max)stop()},Math.max(60,24000/F.length))};
+$('note').textContent='Next midpoint '+price(S.options[sel])+' · '+label;
+$('mark').onclick=()=>{shock=performance.now();let i=+slider.value,v=F[i];let a=document.createElement('a');a.download='event-'+(i+1)+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({source:src,model:label,event:i+1,second:v[0],actualTicks:v[3],forecastTicks:v[4],spread:v[2],sigma:v[5]},null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('note').textContent='Saved event '+(i+1)+' · '+label};
+let P=Array.from({length:4200},(_,i)=>[Math.random()*6.283,Math.random()*2-1,Math.random()**.45,Math.random()]);
+function prep(c){let w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;let g=c.getContext('2d');g.scale(2,2);return [g,w,h]}
+function spin(t){
+ frame=requestAnimationFrame(spin);if(document.hidden||!$('orb').clientWidth||t-last<50||motion.matches&&last>=0)return;last=t;
+ let [g,w,h]=prep($('orb')),r=Math.min(w*.36,h*.45),k=slider.value/slider.max,f=F[+slider.value],amp=Math.min(1,Math.abs(f[3]-f[4])/(S.scores[sel][1]||1)),wave=Math.max(0,1-(t-shock)/850);g.translate(w/2,h/2);
+ for(let j=0;j<5;j++){g.beginPath();g.ellipse(0,0,r*(1+j*.018),r*(j<3?.35+j*.09:1),j<3?j*.65+t*.00008:0,j<3?0:-1.57,j<3?6.29:-1.57+6.28*(j===3?k:1));g.strokeStyle=j===3?'#c2acff':j===4?'#947bfc55':'#b299ff42';g.lineWidth=j===3?1.8:1;g.stroke()}
+ g.globalCompositeOperation='lighter';g.fillStyle='#d1b5ff';
+ for(let [a,b,z,l] of P){let angle=a+t*.00028+b*2,rho=r*(.43+.18*amp+.3*wave)*z*Math.sqrt(1-b*b)*(1+.2*Math.sin(b*14+5*k));g.globalAlpha=.12+.63*l;g.fillRect(Math.cos(angle)*rho+Math.sin(6*b+t*.0008)*r*.05,b*r*.78+Math.sin(angle)*rho*.32+(1-k)*Math.cos(a)*r*.15,.4+l,.4+l)}
+ if(wave){g.globalAlpha=wave;g.beginPath();g.arc(0,0,r*(1.6-wave),0,7);g.strokeStyle='#eedcff';g.stroke()}
+}
+frame=requestAnimationFrame(spin);
+function mini(){
+ if(!$('area').clientWidth)return;
+ let [g,w,h]=prep($('area')),m=F.map(v=>Math.abs(v[3]-v[4])),peak=Math.max(...m)||1;
+ g.strokeStyle='#ffffff18';for(let y of [20,70,120]){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ g.beginPath();m.forEach((x,i)=>g.lineTo(i*w/(m.length-1),128-105*x/peak));g.strokeStyle='#b49aff';g.stroke();g.lineTo(w,128);g.lineTo(0,128);let grad=g.createLinearGradient(0,20,0,130);grad.addColorStop(0,'#c09cffaa');grad.addColorStop(1,'#987aff11');g.fillStyle=grad;g.fill();g.fillStyle='#c7bfdd';g.font='11px Segoe UI';g.fillText('Peak '+peak.toFixed(2),0,13);g.fillText('1',0,147);g.fillText(F.length,w-28,147);
+ [g,w,h]=prep($('blocks'));let n=Math.min(42,F.length),d=w/(n+8),max=Math.max(...F.map(v=>v[2]))||1;
+ for(let j=0;j<7;j++)for(let i=0;i<n;i++){let value=F[Math.floor(i*F.length/n)][2]/max,x=(i+7-j)*d,y=62+i*.8+j*5,H=6+value*52;
+ g.fillStyle='#53487e';g.fillRect(x,y-H,d-.5,H);g.fillStyle='#b599ff';g.globalAlpha=.4+.6*value;g.beginPath();g.moveTo(x,y-H);g.lineTo(x+d,y-H);g.lineTo(x+2*d,y-H-5);g.lineTo(x+d,y-H-5);g.fill();g.globalAlpha=1}
+ g.fillStyle='#cbc4e5';g.fillText('Peak '+max.toFixed(2),2,12)
+}
+observe(mini).observe($('blocks'));let pct=Math.round(S.n/(data.total-1)*100);$('pct').textContent=pct+'%';$('ring').style.background='conic-gradient(#ab94ff '+pct+'%,#333044 0)';$('partition').textContent=S.n+' train / '+F.length+' test';
+return ()=>{stop();cancelAnimationFrame(frame);observers.forEach(o=>o.disconnect())}}
+let session=[];
+el('capture').onclick=()=>{let link=document.createElement('a');link.download='BidAsk-Kraken-'+session[0][0]+'.csv';link.href=URL.createObjectURL(new Blob(['received_ms,second,bid,ask\n'+session.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)};
+let socket,quotes=[],liveFit=null,watch,retry,started=0,count=0,fitted=0,failures=0,paused=false;
+const bitcoin=()=>el('source').value==='btc';
+el('configure').onclick=()=>document.querySelector('.lab').classList.toggle('open');
+el('live').onclick=()=>{el('source').value=bitcoin()?'fx':'btc';run()};
+function clearStudy(){
+ el('nextPrice').textContent='—';el('freeze').textContent='Pause analysis';paused=false;dispose();dispose=()=>{};liveFit=null;fitted=0;
+ for(let id of ['overview','records','details','tabs','foot','exportBtn','search'])el(id).hidden=true;
+ el('menu').hidden=true;el('title').textContent='Bitcoin midpoint';el('desc').textContent='BTC/USD · Public Kraken order book';
+ el('estimate').textContent='—';el('unit').textContent='USD';el('change').textContent='';el('msg').textContent='Waiting for a BTC/USD sample.';
+}
+function closeSocket(){clearTimeout(watch);clearTimeout(retry);let s=socket;socket=null;if(s)s.close()}
+function liveMode(){
+ el('wire').hidden=!bitcoin();el('live').textContent=bitcoin()?'USD/JPY history':'Live BTC/USD';
+ if(!bitcoin()){closeSocket();paused=false;for(let id of ['tabs','foot','exportBtn','search'])el(id).hidden=false;return false}
+ if(active!=='btc'){active='btc';paused=false;failures=0;start();return true}
+ return quotes.length<250
+}
+function start(){
+ closeSocket();clearStudy();quotes=[];count=0;started=Date.now();paused=false;
+ el('statusTag').textContent='BTC/USD · Connecting';el('connect').textContent='Disconnect';el('connection').textContent='Opening Kraken WebSocket…';el('ticker').textContent='';el('spot').textContent='—';el('progress').value=0;paint();
+ let s;
+ function fail(reason){
+ if(socket!==s)return;
+ closeSocket();clearStudy();quotes=[];paint();el('spot').textContent='—';el('ticker').textContent='';el('progress').value=0;
+ el('statusTag').textContent='BTC/USD · Offline';el('connect').textContent='Reconnect';el('connection').textContent=reason+' Check your connection or select USD/JPY history.';
+ if(++failures<=3){el('connection').textContent+=' Retrying shortly.';retry=setTimeout(start,failures*4000)}
+ }
+ try{s=socket=new WebSocket('wss://ws.kraken.com/v2')}catch{socket=s;fail('WebSocket unavailable.');return}
+ function timeout(){clearTimeout(watch);watch=setTimeout(()=>fail('No fresh quotes for 45 seconds.'),45000)}timeout();
+ s.onopen=()=>{if(socket===s)s.send(JSON.stringify({method:'subscribe',params:{channel:'ticker',event_trigger:'bbo',symbol:['BTC/USD']}}))};
+ s.onerror=s.onclose=()=>fail('Stream unavailable.');
+ s.onmessage=e=>{
+ if(socket!==s)return;let msg=JSON.parse(e.data);if(msg.success===false)return fail('Subscription failed.');if(msg.channel!=='ticker')return;
+ for(let v of msg.data){
+ let b=+v.bid,a=+v.ask,last=quotes.at(-1);if(v.symbol!=='BTC/USD'||!(a>=b&&b>0&&Number.isFinite(a))||last&&last[1]===b&&last[2]===a)continue;
+ timeout();failures=0;count++;let time=Math.max(Date.now()-started,last?Math.round(last[0]*1000)+1:0)/1000;
+ if(!last)session=[];session.push([Date.now(),time,b,a]);el('capture').disabled=false;if(session.length>20000)session.shift();quotes.push([time,b,a]);if(quotes.length>500)quotes.shift();
+ el('ticker').textContent='Bid '+usd(b)+'    Ask '+usd(a)+'    Spread '+usd(a-b);
+ el('spot').textContent=usd((a+b)/2);
+ el('progress').value=Math.min(count,250);el('statusTag').textContent='● BTC/USD · Live';
+ if(count>=250&&count%25===0&&!el('modal').open&&!paused)run();
+ let info=count<250?'Collecting '+count+' / 250 price changes':!liveFit?'Waiting for more price variation':(paused?'Analysis paused':'Rolling analysis')+' · Last fit at quote '+fitted+' · '+count+' received';
+ el('connection').textContent=info+' · '+new Date().toLocaleTimeString();
+ if(liveFit&&!paused){
+ let c=liveFit,mid=i=>(quotes.at(-i)[1]+quotes.at(-i)[2])/2;
+ let value=mid(1)+c[0];for(let j=1;j<=c.lags;j++)value+=c[j]*(mid(j)-mid(j+1));if(c.length===c.lags+2)value+=c.at(-1)*(a-b);
+ el('nextPrice').textContent=usd(value);el('estimate').textContent=usd(value);el('change').textContent=(value-mid(1)).toFixed(4)+' USD vs last mid';
+ }
+ paint()
+ }}
+}
+function usd(x){return x.toLocaleString('en-US',{style:'currency',currency:'USD'})}
+function paint(){
+ let c=el('tape'),w=c.clientWidth,h=82;if(!w)return;c.width=w*2;c.height=h*2;let g=c.getContext('2d');g.scale(2,2);
+ let a=quotes.slice(-120).map(q=>(q[1]+q[2])/2);
+ if(!a.length)return;let lo=Math.min(...a),hi=Math.max(...a);
+ g.font='12px Segoe UI';g.fillStyle='#c3badf';g.fillText(usd(hi),2,15);g.fillText(usd(lo),2,76);g.beginPath();a.forEach((x,i)=>g.lineTo(84+i*(w-90)/Math.max(1,a.length-1),72-(x-lo)*60/(hi-lo||1)));g.strokeStyle='#88ead4';g.lineWidth=2;g.stroke()
+}
+window.addEventListener('resize',paint);
+el('connect').onclick=()=>{if(socket){failures=5;closeSocket();clearStudy();quotes=[];paint();el('progress').value=0;el('spot').textContent='—';el('ticker').textContent='';el('connection').textContent='Disconnected';el('statusTag').textContent='BTC/USD · Offline';el('connect').textContent='Reconnect'}else{failures=0;start()}};
+el('freeze').onclick=()=>{paused=!paused;el('freeze').textContent=paused?'Resume analysis':'Pause analysis';if(paused){el('nextPrice').textContent='Paused';el('connection').textContent='Analysis paused · Quotes still streaming'}else if(quotes.length>=250)run()};
+run();</script></html>
