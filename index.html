@@ -255,7 +255,7 @@ function readout(){
 function stop(){clearInterval(runTimer);runTimer=null;$('play').textContent='▶ Replay'}
 slider.oninput=()=>{stop();readout()};readout();
 $('play').onclick=()=>{if(runTimer)return stop();if(slider.value===slider.max)slider.value=0;readout();$('play').textContent='Ⅱ Pause';runTimer=setInterval(()=>{slider.stepUp();readout();if(slider.value===slider.max)stop()},Math.max(60,24000/F.length))};
-$('note').textContent='Next midpoint '+price(S.options[sel])+' · '+label;
+$('note').textContent=(src==='btc'?'At quote '+fitted+' · Forecast for '+(fitted+1)+' was ':'Next midpoint ')+price(S.options[sel])+' · '+label;
 $('mark').onclick=()=>{shock=performance.now();let i=+slider.value,v=F[i];let a=document.createElement('a');a.download='event-'+(i+1)+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({source:src,model:label,event:i+1,second:v[0],actualTicks:v[3],forecastTicks:v[4],spread:v[2],sigma:v[5]},null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('note').textContent='Saved event '+(i+1)+' · '+label};
 let P=Array.from({length:4200},(_,i)=>[Math.random()*6.283,Math.random()*2-1,Math.random()**.45,Math.random()]);
 function prep(c){let w=c.clientWidth,h=c.clientHeight;c.width=w*2;c.height=h*2;let g=c.getContext('2d');g.scale(2,2);return [g,w,h]}
